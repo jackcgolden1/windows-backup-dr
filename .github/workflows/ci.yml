@@ -50,6 +50,7 @@ jobs:
           Invoke-Pester -Configuration $config
 
   deploy:
+    if: ${{ false }}
     name: Deploy to AWS
     needs: [terraform, powershell]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
